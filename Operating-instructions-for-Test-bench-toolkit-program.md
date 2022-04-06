@@ -345,7 +345,7 @@ COM port of test bench:  2
 
   15. superposition of harmonic
 
-      The harmonic superposition function of the TYPE-D device can superimpose up to 20th harmonics on the fundamental wave, and the parameters that can be set include amplitude and phase can be injected into the voltage source and the current source respectively, as shown in the following figure:
+      The harmonic superposition function of the TYPE-D test bench can superimpose up to 20th harmonics on the fundamental wave, and the parameters that can be set include amplitude and phase can be injected into the voltage source and the current source respectively, as shown in the following figure:
 
       ![](https://i.postimg.cc/yxPnjVQy/screenshot-1.png)
 
