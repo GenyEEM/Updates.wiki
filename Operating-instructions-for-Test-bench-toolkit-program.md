@@ -345,7 +345,7 @@ COM port of test bench:  2
 
   15. superposition of harmonic
 
-      TYPE-D装置的谐波叠加功能，可以在基波上叠加最多20次谐波，可设的参数包括幅度和相位，可分别对电压源与电流源注入谐波，如下图所示：
+      The harmonic superposition function of the TYPE-D device can superimpose up to 20th harmonics on the fundamental wave, and the parameters that can be set include amplitude and phase can be injected into the voltage source and the current source respectively, as shown in the following figure:
 
       ![](https://i.postimg.cc/yxPnjVQy/screenshot-1.png)
 
