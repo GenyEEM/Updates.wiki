@@ -361,7 +361,7 @@ COM port of test bench:  2
 
   16. Custom output for Ip3w mode
 
-      这是针对1线3相电表测试的一种特殊电源控制功能，由三相功率源实现，这是定制功能，可选择1、2回路实现电源输出， 如下图所示：
+      This is a special power control function for 1-wire 3-phase meter testing, implemented by a three-phase power source, which is a custom function, and can be selected for #1 or #2 current loop to achieve power output, as shown in the following figure:
 
       ![https://i.postimg.cc/3wzGvdhD/screenshot-1.png](https://i.postimg.cc/3wzGvdhD/screenshot-1.png)
 
