@@ -1,4 +1,4 @@
-## how to fine-tune output for voltage or current by API function
+
 
 ### general
 
