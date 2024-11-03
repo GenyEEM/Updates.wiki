@@ -56,6 +56,7 @@ Please set the information as outlined below:
    **Configure a dedicated serial port to connect with the reference standard meter**
 8. Standard pulse
    **Maintain the default setting or a standard pulse count that is not below this threshold.**
+![image-20241103195449172](https://github.com/user-attachments/assets/009bfc73-9edc-479e-9242-a51b0ca6deb6)
 
 to be continuted
 
