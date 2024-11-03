@@ -1,5 +1,5 @@
 # Launching the main program
-Launch the startup application named YConquer.exe
+Open the startup application, **YConquer.exe**, located in the installation directory.
 
 # System settings
 To access the menu, navigate through: [Software Systems Management] -> [Meter Test System Setup...] as shown in the screenshot below.
