@@ -16,6 +16,22 @@ COM port of test bench:  2
 
    [![COMM-test-Single-thread.png](https://i.postimg.cc/yxpC4t2D/COMM-test-Single-thread.png)](https://postimg.cc/dZCxGHsF)
 
+```
+const
+  geny_comm_setting: string = '19200, n, 8, 2';
+  reply_geny: string = '>>';
+procedure TForm1.openbox(const Channel: TGenyChannel);
+var
+  s: WideString;
+begin
+  geny_api := CoYCIVCtrClass.Create;
+  s := geny_comm_setting; // 19200
+  s := geny_api.openbox(RzSpinEdit1.IntValue, Channel, s); //call API function Openbox to switch channel of RS485
+  Sleep(500);
+  RzMemo1.Lines.add(format('%s:  %s', [TimeToStr(now()), s]));
+end;
+```
+
    ```
    Single-thread output:
    11:27:21:  >>
@@ -59,6 +75,7 @@ COM port of test bench:  2
      
 
   2. Wire mode
+
      ![](https://i.postimg.cc/Kzx9gWp6/screenshot-1.png)
 
      ```
@@ -78,6 +95,7 @@ COM port of test bench:  2
      
 
   3. Readings from RSM
+
      ![](https://i.postimg.cc/yxSS61Xs/screenshot-1.png)
 
      ```
