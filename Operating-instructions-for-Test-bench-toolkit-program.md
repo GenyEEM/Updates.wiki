@@ -60,6 +60,21 @@ end;
 
   1. Frequency set
      ![](https://i.postimg.cc/qMnKVzYm/freq-output.png)
+```
+procedure TForm1.Output_Freq(id: integer; Value: double);
+var
+  s: WideString;
+  i: Integer;
+begin
+  if stoptest then
+    exit;
+  s := geny_api.FrequencyOut(RzSpinEdit1.IntValue, geny_comm_setting, id, Value); // call api function to set frequency 
+  if not SameText(reply_geny, s) then
+    s := geny_api.FrequencyOut(RzSpinEdit1.IntValue, geny_comm_setting, id, Value);
+
+  RzMemo1.Lines.add(format('%s:  Freqency of (%d)=%8.3f Hz , %s', [TimeToStr(now()), id, Value, s]));
+end;
+```
 
      ```
      Phase section: A (220)
@@ -77,7 +92,21 @@ end;
   2. Wire mode
 
      ![](https://i.postimg.cc/Kzx9gWp6/screenshot-1.png)
+```
+function TForm1.CtrlConnectMode(addr: integer; strMode: string; IsCapacitveLoad: boolean): boolean;
+const
+  PhaseStr: string = 'ÕýÏàÐò';
+var
+  s: string;
+begin
+  // For the API function call, the last parameter is fLoadL, which means inductive load: Capacitive of the load
+  s := geny_api.ConnectModeCtrl(RzSpinEdit1.IntValue, geny_comm_setting, addr, PhaseStr, strMode, not IsCapacitveLoad);
+  Result := SameText(reply_geny, s);
+  RzMemo1.Lines.add(format('addr: %d return err: %s', [addr, s]));
+  sleep(300);
+end;
 
+```
      ```
      Single mode:
      addr: 220 return err: >>
@@ -97,6 +126,19 @@ end;
   3. Readings from RSM
 
      ![](https://i.postimg.cc/yxSS61Xs/screenshot-1.png)
+```
+procedure TForm1.ReadMeasuredData(portId: integer);
+var
+  _s: string;
+  _v, _c: OleVariant;
+  _settingStr: WideString;
+begin
+  geny_api := CoYCIVCtrClass.Create;
+  _settingStr := geny_comm_setting;
+  _s := geny_api.K6D_ReadWrite(portId, 0, 'D', '', '', _v, _c, _settingStr); // call API function K6D_ReadWrite
+  RzMemo1.Lines.add(format('measured@%s:', [TimeToStr(now)]) + #13#10 + _s);
+end;
+```
 
      ```
      Single mode:
@@ -124,7 +166,37 @@ end;
 
   4. Output voltage 
      ![](https://i.postimg.cc/vDFXbSn2/screenshot-1.png)
-
+```
+//Output according to actual value
+procedure TForm1.Output_Voltage(id: integer; Value: double);
+var
+  s: WideString;
+  i: Integer;
+begin
+  if stoptest then
+    exit;
+  //s := geny_comm_setting;
+  repeat
+    s := geny_api.VoltageOut(RzSpinEdit1.IntValue, geny_comm_setting, id, Value, True);
+    RzMemo1.Lines.add(format('%s:  U(%d)=%8.3f V , %s', [TimeToStr(now()), id, Value, s]));
+  until SameText(reply_geny, s) or stoptest
+   // s := geny_api.VoltageOut(RzSpinEdit1.IntValue, geny_comm_setting, id, Value, True);
+end;
+```
+```
+//Outputs as a percentage of the current level
+procedure TForm1.Output_Voltage_Percentage(id: integer; Level, Value: double);
+var
+  s: WideString;
+begin
+  if stoptest then
+    exit;
+  s := geny_api.VoltageLeverPerOut(RzSpinEdit1.IntValue, geny_comm_setting, id, Level, Value);
+  if not SameText(reply_geny, s) then
+    s := geny_api.VoltageLeverPerOut(RzSpinEdit1.IntValue, geny_comm_setting, id, Level, Value);
+  RzMemo1.Lines.add(format('%s: U=%8.3f U=%8.2f %%, %s', [TimeToStr(now()), Level, Value, s]));
+end;
+```
      ```
      single:
      14:31:24:  U(220)= 220.000 V , >>
@@ -138,6 +210,14 @@ end;
      
 
   5. Reset voltage
+```
+      for i := 0 to 2 do
+        if RzCheckGroup1.ItemChecked[i] then
+        begin
+          sleep(100);
+          Output_Voltage(220 + i, 0.0); // set voltage is zero
+        end;
+```
 
      ```
      single:
@@ -152,7 +232,36 @@ end;
      
 
   6. Output current 
+```
+procedure TForm1.Output_Current(ComPort, id: integer; Value: double);
+var
+  s: WideString;
+begin
+  if stoptest then
+    exit;
+  s := geny_comm_setting;
+  s := geny_api.CurrentOut(ComPort, s, id, Value, True);
+  if SameText(reply_geny, s) then
+    RzMemo1.Lines.add(format('%s:  I=%8.3f A , %s', [TimeToStr(now()), Value, s]))
+  else
+    Output_Current(ComPort, id, Value);
 
+end;
+```
+```
+procedure TForm1.Output_Current_Percentage(id: integer; Level, Value: double);
+var
+  s: WideString;
+begin
+  if stoptest then
+    exit;
+  s := geny_api.CurrentLeverPerOut(RzSpinEdit1.IntValue, geny_comm_setting, id, Level, Value);
+  if not SameText(reply_geny, s) then
+    s := geny_api.CurrentLeverPerOut(RzSpinEdit1.IntValue, geny_comm_setting, id, Level, Value);
+  RzMemo1.Lines.add(format('%s: I=%8.4f I=%8.2f %%, %s', [TimeToStr(now()), Level, Value, s]));
+end;
+
+```
      ```
      single:
      14:38:55:  I=   5.000 A , >>
@@ -180,7 +289,27 @@ end;
      
 
   8. change of phase angle
-
+```
+procedure TForm1.Output_PhaseAngle(id: integer; Value: double; const RetryCount: integer);
+var
+  s: WideString;
+begin
+  if stoptest or (RetryCount > 3) then
+    exit;
+  if Value > 360.0 then
+     value := Value -360.0;
+  s := geny_comm_setting;
+  s := geny_api.CosOut(RzSpinEdit1.IntValue, s, id, Value);
+  RzMemo1.Lines.add(format('%s:  Phase angle(%d)=%8.3f Degree , %s', [TimeToStr(now()), id, Value, s]));
+  if not SameText(reply_geny, s) then
+  begin
+    sleep(500);
+    Application.ProcessMessages;
+    Output_PhaseAngle(id, Value, RetryCount + 1);
+  end;
+    //s := geny_api.CosOut(RzSpinEdit1.IntValue, s, id, Value);
+end;
+```
      ```
      single:
      14:40:26:  Phase angle(220)=  60.000 Degree , >>
@@ -198,6 +327,20 @@ end;
      this action makes the source output voltage, current, phase angle, frequency at a time
       ![](https://i.postimg.cc/bYWChP7v/screenshot-1.png)
 
+```
+procedure TForm1.Output(ComPort, id: integer; AVolt, ACurr, AUI, AFreq: double);
+var
+  s: string;
+begin
+  s := geny_api.SignalSourceCtrl(ComPort, geny_comm_setting, id, ACurr, AVolt, AUI, AFreq, True);
+  if SameText(reply_geny, s) then
+    //RzMemo1.Lines.add(format('%s power source output completely', [TimeToStr(Now())]))
+    RzMemo1.Lines.add(format('%s power source output at U: %g V, I: %g A, UI: %g Degree, Freq: %g Hz', [TimeToStr(Now()),AVolt ,ACurr ,AUI, AFreq]))
+  else
+    //RzMemo1.Lines.add(format('%s power source failed to output', [TimeToStr(Now())]));
+    RzMemo1.Lines.add(format('%s power source failed to output', [TimeToStr(Now())]));
+end;
+```
      ```
      single:
      14:45:58 power source output at U: 220.000V, I:  5.0000A, UI: 60.00Degree, Freq: 50.0000Hz
@@ -212,7 +355,26 @@ end;
 
   10. Source reset
       this action reset the source all power goes to zero
+```
+procedure TForm1.Output(ComPort, id: integer);
+var
+  s: string;
+begin
+  s := geny_api.SignalSourceCtrl(ComPort, geny_comm_setting, id, 0.0, 0.0, 0.0, 50, True);
+  if not SameText(reply_geny, s) then
+  begin
+    sleep(500);
+    s := geny_api.SignalSourceCtrl(ComPort, geny_comm_setting, id, 0.0, 0.0, 0.0, 50, True);
+  end;
 
+  s := geny_api.CurrentOut(ComPort, geny_comm_setting, id, 0.0, true  );
+
+  if SameText(reply_geny, s) then
+    RzMemo1.Lines.add(format('the power source is reset at %s', [TimeToStr(now())]))
+  else
+    RzMemo1.Lines.add(format('error on communication at %s', [s]));
+end;
+```
       ```
       single :
       the power source is reset at 14:49:25
@@ -227,6 +389,7 @@ end;
       
 
   11. harmonic output
+
       ![](https://i.postimg.cc/hGpt6p39/screenshot-1.png) 
 
       ```
