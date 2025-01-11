@@ -6,6 +6,7 @@ The Database folder stores the local Microsoft Access database. GenyDataUploadTo
 
 ### Description of software interface
 If you open the home page of the Program, you can see that the program mainly consists of Query (Query), Upload (Synchronous Upload), Settings (Server Database Settings) and Network Test (Server Database Connection Test), as shown in Figure.
+
 ![image](https://github.com/user-attachments/assets/b8834c2c-3070-4fe6-b5d9-5b68e4d977a4)
 1. You can set the server IP address (IP address), database (database name), user ID (user name) and password (password) of the SQL Server database of the server, as shown in Figure
 
