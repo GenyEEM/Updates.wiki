@@ -1,7 +1,7 @@
 ## Description of the GENY Upload Tool
 
 ### File description
-The Database folder stores the local Microsoft Access database. GenyDataUploadTool.Exe is for the application, double click the left mouse button to open the programme.
+The Database folder stores the local Microsoft Access database. GenyDataUploadTool.Exe is for the application, double click the left mouse button to open the program.
 ![image](https://github.com/user-attachments/assets/e9af4a62-ceb4-4f18-8e97-817c9634014c)
 
 ### Description of software interface
