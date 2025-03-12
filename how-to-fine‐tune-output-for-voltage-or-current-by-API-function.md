@@ -43,7 +43,7 @@ This function fine-tunes the calibration voltage output.
 - **aValueK:** Fine-tuning value, limited to the range (0.95, 1.05). The initial default value is `1`. This function returns a new fine-tuned value.  
 - **aERR:** Relative error of the voltage indication reading. For example, if the output is 220V and the reading from a standard meter is 220.05, the error (\[%\]) is calculated as:  
   \[
-  \text{Error (\%)} = \frac{220.05 - 220}{220} \times 100
+  errs (%) = (220.05-220) *100 / 220
   \]  
 
 **Return Values:**  
