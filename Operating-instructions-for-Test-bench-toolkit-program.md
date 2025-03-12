@@ -1,18 +1,18 @@
-## Introduction to software operation
 
-program file name: Yc189d_toolkit_GENY.exe
+### **Introduction to Software Operation**
 
-program file version: 1.1.3.16
+- **Program File Name**: `Yc189d_toolkit_GENY.exe`  
+- **Program File Version**: `1.1.3.16`  
+- **Test Bench COM Port**: `2`  
 
-COM port of test bench:  2 
+### **Communication Test**
 
-### communication test
+1. **Single-Thread Mode**:  
+   After clicking the **[Start Test]** button, the log view will return **`>>`** if the communication is successful. Otherwise, it will display error messages.  
 
-1. communication test
-
-   single-thread mode， after clicking the button [start test]， the log view returns ">>" if communication is successful, otherwise returns error messages
-
-   In the specific operation process, first, confirm and enter the PSU and RSM corresponding serial port, the program will record the user's choice; Then, click the button to perform the communication test, the program will open the channels of PSU, Err_Calc, RSM respectively, and return the results respectively, as shown in the following figure:
+2. **Specific Operation Process**:  
+   - First, confirm and enter the corresponding serial ports for **PSU** and **RSM**. The program will record the user's selections.  
+   - Then, click the button to perform the communication test. The program will sequentially open the channels for **PSU**, **Err_Calc**, and **RSM**, and return the results for each, as shown in the following figure.
 
    [![COMM-test-Single-thread.png](https://i.postimg.cc/yxpC4t2D/COMM-test-Single-thread.png)](https://postimg.cc/dZCxGHsF)
 
