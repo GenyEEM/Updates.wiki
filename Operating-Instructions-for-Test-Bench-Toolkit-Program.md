@@ -5,48 +5,57 @@
 - **Program File Version**: `1.1.3.16`  
 - **Test Bench COM Port**: `2`  
 
+---
+
 ### **Communication Test**
 
-1. **Single-Thread Mode**:  
-   After clicking the **[Start Test]** button, the log view will return **`>>`** if the communication is successful. Otherwise, it will display error messages.  
+#### **Single-Thread Mode**  
+- After clicking the **[Start Test]** button, the log view will display `>>` if the communication is successful. Otherwise, it will show error messages.  
 
-2. **Specific Operation Process**:  
-   - First, confirm and enter the corresponding serial ports for **PSU** and **RSM**. The program will record the user's selections.  
-   - Then, click the button to perform the communication test. The program will sequentially open the channels for **PSU**, **Err_Calc**, and **RSM**, and return the results for each, as shown in the following figure.
-
-   [![COMM-test-Single-thread.png](https://i.postimg.cc/yxpC4t2D/COMM-test-Single-thread.png)](https://postimg.cc/dZCxGHsF)
-
-```
+#### **Specific Operation Process**  
+1. First, confirm and enter the corresponding serial ports for **PSU** and **RSM**. The program will record the user's selections.  
+2. Then, click the button to perform the communication test.  
+3. The program will sequentially open the channels for **PSU**, **Err_Calc**, and **RSM**, and return the results for each, as shown in the following example:  
+[![COMM-test-Single-thread.png](https://i.postimg.cc/yxpC4t2D/COMM-test-Single-thread.png)
+```pascal
 const
   geny_comm_setting: string = '19200, n, 8, 2';
   reply_geny: string = '>>';
+
 procedure TForm1.openbox(const Channel: TGenyChannel);
 var
   s: WideString;
 begin
   geny_api := CoYCIVCtrClass.Create;
   s := geny_comm_setting; // 19200
-  s := geny_api.openbox(RzSpinEdit1.IntValue, Channel, s); //call API function Openbox to switch channel of RS485
+  s := geny_api.openbox(RzSpinEdit1.IntValue, Channel, s); // Call API function Openbox to switch channel of RS485
   Sleep(500);
-  RzMemo1.Lines.add(format('%s:  %s', [TimeToStr(now()), s]));
+  RzMemo1.Lines.add(format('%s: %s', [TimeToStr(now()), s]));
 end;
 ```
 
-   ```
-   Single-thread output:
-   11:27:21:  >>
-   11:27:21:  >>
-   11:27:22:  >>
-   ```
+#### **Single-Thread Output Example**  
+```
+11:27:21: >>
+11:27:21: >>
+11:27:22: >>
+```
 
-   Multiple-thread mode is different from single-thread; the Log view shows the execution result of each thread's associated serial port, when the live process is successfully executed, the live process automatically closes and displays the band "... finished" message. Otherwise, the current process will continue to run the communication test program until the user clicks the button [Stop test] to end all the current processes; the execution time of the current process will be displayed on the status bar at the bottom left. As shown in the following figure:
+---
 
-   [![COMM-test.png](https://i.postimg.cc/CKSLwTz1/COMM-test.png)](https://postimg.cc/rDZL9HGX)
+#### **Multiple-Thread Mode**  
+- In multiple-thread mode, the **Log View** shows the execution result of each thread's associated serial port.  
+- When the live process is successfully executed, the process automatically closes and displays the message **"... finished"**.  
+- If an error occurs, the current process will continue to run the communication test program until the user clicks the **[Stop Test]** button to terminate all ongoing processes.  
+- The execution time of the current process will be displayed on the **status bar** at the bottom left.  
+   [![COMM-test.png](https://i.postimg.cc/CKSLwTz1/COMM-test.png)
 
-   ```
+ ```
    11:27:53 COM port(2) return >> under thread working on Communication Test
    11:27:53 COM port(2) finished Communication Test
-   ```
+  ```
+
+---
 
 ### Power supply unit actions
 
