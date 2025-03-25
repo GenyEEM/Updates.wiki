@@ -87,7 +87,7 @@ Communication between devices and the PC is routed through the communication boa
 
 **7.2.3. Error Calculation System**
 
-| Error Meter | Address Code |
+| Error calculator | Address Code |
 |-------------|--------------|
 | Meter 1 | 1 |
 | Meter 2 | 2 |
@@ -207,7 +207,7 @@ Communication between devices and the PC is routed through the communication boa
 
 | Function | Instruction Code | Parameters | Return Data |
 |----------|-------------------|------------|-------------|
-| Error Meter Communication Switch Command | 01H | OK (Command Accepted); <br> NO COMMAND (No such command); |
+| Error calculator Communication Switch Command | 01H | OK (Command Accepted); <br> NO COMMAND (No such command); |
 | Signal Source, Power Consumption Meter Communication Switch Command | 02H | OK (Command Accepted); <br> NO COMMAND (No such command); |
 | User 485 Communication Switch Command | 03H | OK (Command Accepted); <br> NO COMMAND (No such command); |
 | GPS Communication Switch Command | 04H | OK (Command Accepted); <br> NO COMMAND (No such command); |
@@ -218,14 +218,14 @@ Communication between devices and the PC is routed through the communication boa
 | Communication Board P2 Port Status Setting | 09H | P2 Port Status (1 byte, unsigned char type) | OK (Command Accepted); <br> NO COMMAND (No such command); |
 | P20 Port Clear | 0AH | OK (Command Accepted); <br> NO COMMAND (No such command); |
 | P20 Port Set | 0BH | OK (Command Accepted); <br> NO COMMAND (No such command); |
-| Error Meter Communication Switch Command | 0CH | OK (Command Accepted); <br> NO COMMAND (No such command); |
+| Error calculator Communication Switch Command | 0CH | OK (Command Accepted); <br> NO COMMAND (No such command); |
 | Current Loop 2 Selection | 0DH | OK (Command Accepted); <br> NO COMMAND (No such command); |
 | Current Loop 1 Selection | 0EH | OK (Command Accepted); <br> NO COMMAND (No such command); |
 | Current Three-Loop Control | 0FH | Value=1 selects Loop A <br> Value=2 selects Loop B <br> Value=3 selects Loop C | OK (Command Accepted); <br> NO COMMAND (No such command); |
 | Current Three-Loop Status Reading | 10H | Current Three-Loop Status (1 byte), unsigned char type: <br> Value=0 no control <br> Value=1 selects Loop A <br> Value=2 selects Loop B <br> Value=3 selects Loop C |
 | Note: P2 Port Function Definition: <br> P20 Monitor Meter Reading Control, logic 0 for no reading, logic 1 for reading <br> P21 High Voltage Control, logic 0 for on, logic 1 for off <br> P22 High Frequency Pulse Selection, logic 0 for using K3 standard meter as reference for multifunction testing (Dalian EMAIL), logic 1 for using RM11 standard meter as reference for single-phase bench calibration with K3 as monitor meter |
 
-**10. Error Meter Instruction Code Table**
+**10. Error calculator Instruction Code Table**
 
 **10.1. Broadcast Instructions**
 
@@ -290,9 +290,9 @@ Communication between devices and the PC is routed through the communication boa
 | Open-Circuit Detection Setting | 29H | WC OK (Command Accepted) |
 | Error Stop | 2AH | WC OK (Command Accepted) |
 | Walk Test Voltage Test | 2BH | Walk Test Flag (1 byte), 0=Positive Walk Pulses 1=Positive Walk Degrees <br> Error Flag (1 byte), 0=Calculate Error 1=Do Not Calculate Error <br> Meter Constant (4 bytes) <br> Pulse Channel (1 byte) <br> Pulse Mode (1 byte: 0=External Pull-Up; 1=External Pull-Down; 2=Internal Pull-Up; 3=Internal Pull-Down; 4=Internal Floating) <br> Bottom Degree Pulse Count (4 bytes), unsigned long type <br> Full Degree Pulse Count (4 bytes), unsigned long type <br> Upper Error Limit (4 bytes), signed long type <br> Lower Error Limit (4 bytes), signed long type <br> Walk Test Display Recognition Code (1 byte) | WC OK (Command Accepted) |
-| PC Machine Sends Display Error Meter | 2EH | Display Content, 8-bit ASCII | WC OK (Command Accepted) |
+| PC Machine Sends Display Error calculator | 2EH | Display Content, 8-bit ASCII | WC OK (Command Accepted) |
 | Ratio Meter | 2FH | Photoelectric Count (2 bytes) unsigned int type <br> Pulse Counter (4 bytes) unsigned long type <br> Signal Channel (1 byte) unsigned char type <br> Pulse Mode (1 byte), unsigned char type: 0=External Pull-Up <br> 1=External Pull-Down <br> 2=Internal Pull-Up <br> 3=Internal Pull-Down <br> 4=Internal Floating | WC OK (Command Accepted) |
-| Display Board Content Display | 30H | 1st Error Meter ID Number (1 byte), unsigned char type <br> 1st Error Meter Display Content (1 byte*8), 8-bit ASCII <br> 2nd Error Meter ID Number (1 byte) unsigned char type <br> 2nd Error Meter Display Content (1 byte*8), 8-bit ASCII <br> 3rd Error Meter ID Number (1 byte) unsigned char type <br> 3rd Error Meter Display Content (1 byte*8), 8-bit ASCII <br> 4th Error Meter ID Number (1 byte) unsigned char type <br> 4th Error Meter Display Content (1 byte*8), 8-bit ASCII <br> 5th Error Meter ID Number (1 byte) unsigned char type <br> 5th Error Meter Display Content (1 byte*8), 8-bit ASCII <br> 6th Error Meter ID Number (1 byte) unsigned char type <br> 6th Error Meter Display Content (1 byte*8), 8-bit ASCII | WC OK (Command Accepted) |
+| Display Board Content Display | 30H | 1st Error calculator ID Number (1 byte), unsigned char type <br> 1st Error calculator Display Content (1 byte*8), 8-bit ASCII <br> 2nd Error calculator ID Number (1 byte) unsigned char type <br> 2nd Error calculator Display Content (1 byte*8), 8-bit ASCII <br> 3rd Error calculator ID Number (1 byte) unsigned char type <br> 3rd Error calculator Display Content (1 byte*8), 8-bit ASCII <br> 4th Error calculator ID Number (1 byte) unsigned char type <br> 4th Error calculator Display Content (1 byte*8), 8-bit ASCII <br> 5th Error calculator ID Number (1 byte) unsigned char type <br> 5th Error calculator Display Content (1 byte*8), 8-bit ASCII <br> 6th Error calculator ID Number (1 byte) unsigned char type <br> 6th Error calculator Display Content (1 byte*8), 8-bit ASCII | WC OK (Command Accepted) |
 | Electronic Pulse Accumulator Display | 32H | Display Content, 8-bit ASCII | WC OK (Command Accepted) |
 | Standard Meter, Relative Meter, Meter Energy Value | 33H | Display Content, 8-bit ASCII | WC OK (Command Accepted) |
 | Maximum Demand Storage Display | 34H | Display Content, 8-bit ASCII | WC OK (Command Accepted) |
