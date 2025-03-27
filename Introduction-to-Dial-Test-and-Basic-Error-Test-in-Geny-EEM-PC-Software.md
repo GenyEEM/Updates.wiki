@@ -37,3 +37,50 @@ Other advanced functionalities include:
 The program organizes these functionalities into grouped pages using intuitive page controls. This structured design makes it easy for users to navigate and manage different tools within the program.
 
 The functionalities related to **Dial Test** and **Basic Error Test** are located within the **Error Calculation System** page. These features are crucial for evaluating the performance and accuracy of the test bench during specific testing scenarios.
+
+
+## 3. **Implementation Details**
+
+The **toolkit program** utilizes the dynamic library `ctrcomm.dll` to interact with the test bench through the serial port and execute the functionalities of **Dial Test** and **Basic Error Test**. Below are the key steps involved in using the toolkit to perform these tests:
+
+### **Step 1: Initialize the Toolkit Program**
+- Launch the **Geny EEM PC Software** and open the **Toolkit Program**.
+- Navigate to the **Error Calculation System** page, where the functionalities for **Dial Test** and **Basic Error Test** are located. 
+Please refer to the software snapshot below.
+
+![image](https://github.com/user-attachments/assets/59f278c4-6f7f-4ab4-b794-cdcc4cf8f7ad)
+
+
+### **Step 2: Establish Serial Port Communication**
+- The toolkit program uses `ctrcomm.dll` to establish communication with the test bench via a serial port. 
+- Ensure the correct COM port is selected, and verify the connection by performing a **Communication Test** from the toolkit.
+Please refer to the software snapshot below.
+![image](https://github.com/user-attachments/assets/eaa43f34-fd06-4719-9cd4-704fc5d6d1e1)
+
+### **Step 3: Configure Test Parameters**
+- For **Dial Test**:
+  - Input the required parameters, such as test duration, dial range(dosage), or expected values.
+  - Select the appropriate power source settings to simulate the test conditions.
+- For **Basic Error Test**:
+  - Define the error calculation parameters, including the pulse count and test duration.
+  - Choose the measurement mode (e.g., energy or power) based on the test requirements.
+
+### **Step 4: Execute the Test**
+- Start the **Dial Test** or **Basic Error Test** from the corresponding section in the **Error Calculation System** page.
+- The toolkit program sends commands to the test bench via the serial port, controlling the power source and monitoring the test progress.
+
+### **Step 5: Monitor and Log Results**
+- During the test, the program continuously communicates with the test bench to:
+  - Adjust the power source (for Dial Test).
+  - Calculate and display errors (for Basic Error Test).
+- The results are displayed in real-time and can be logged for further analysis.
+
+### **Step 6: Capture Serial Port Data**
+- Use the toolkit program or an external serial port monitoring tool to capture the communication data between the PC and the test bench.
+- Save this data for reference in documenting the communication protocol.
+
+### **Step 7: Analyze Results**
+- For **Dial Test**:
+  - Verify the dial readings against the expected values to confirm the test bench's accuracy.
+- For **Basic Error Test**:
+  - Review the calculated errors to ensure they are within acceptable limits.
