@@ -66,10 +66,24 @@ Please refer to the software snapshot below.
 
 - For **Basic Error Test**:
 
-   *  Define the error calculation parameters, including the pulse count and test duration.
-   *  Choose the measurement mode (e.g., energy or power) based on the test requirements.
+    - Define the error calculation parameters, including the pulse count and test duration.
+   
+![image](https://github.com/user-attachments/assets/d8072ff2-e49b-469a-a33d-1032ba7eb093)
 
-![image](https://github.com/user-attachments/assets/1f909335-3295-4b85-a8b7-9bf146da5f42)
+for error calculator in which 
+* the term `sampling pulse(s)` refers to the number of pulses detected and measured by the meter's LED.
+* The term `DUT constant` denotes the electricity meter constant measured in kilowatt-hours (kWh).
+* The term `RSM constant` refers to the current constants of the standard meter.
+* The term `DUT position` refers to the address of the meter's position used for RS485 communication.
+* `DUT input chn` refers to the LED pulse pathway directed towards the error calculator.
+
+    - Choose the measurement mode (e.g., energy or power) based on the test requirements.
+
+ ![image](https://github.com/user-attachments/assets/1f909335-3295-4b85-a8b7-9bf146da5f42)
+
+
+
+
 
 ### **Step 4: Execute the Test**
 - Start the **Dial Test** or **Basic Error Test** from the corresponding section in the **Error Calculation System** page.
