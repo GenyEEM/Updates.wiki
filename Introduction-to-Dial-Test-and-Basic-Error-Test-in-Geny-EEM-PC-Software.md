@@ -55,6 +55,7 @@ Please refer to the software snapshot below.
 - The toolkit program uses `ctrcomm.dll` to establish communication with the test bench via a serial port. 
 - Ensure the correct COM port is selected, and verify the connection by performing a **Communication Test** from the toolkit.
 Please refer to the software snapshot below.
+
 ![image](https://github.com/user-attachments/assets/eaa43f34-fd06-4719-9cd4-704fc5d6d1e1)
 
 ### **Step 3: Configure Test Parameters**
