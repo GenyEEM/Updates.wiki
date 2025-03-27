@@ -48,9 +48,6 @@ The **toolkit program** utilizes the dynamic library `ctrcomm.dll` to interact w
 - Navigate to the **Error Calculation System** page, where the functionalities for **Dial Test** and **Basic Error Test** are located. 
 Please refer to the software snapshot below.
 
-![image](https://github.com/user-attachments/assets/59f278c4-6f7f-4ab4-b794-cdcc4cf8f7ad)
-
-
 ### **Step 2: Establish Serial Port Communication**
 - The toolkit program uses `ctrcomm.dll` to establish communication with the test bench via a serial port. 
 - Ensure the correct COM port is selected, and verify the connection by performing a **Communication Test** from the toolkit.
@@ -60,19 +57,29 @@ Please refer to the software snapshot below.
 
 ### **Step 3: Configure Test Parameters**
 - For **Dial Test**:
-  - Input the required parameters, such as test duration, dial range(dosage), or expected values.
-  - Select the appropriate power source settings to simulate the test conditions.
+
+  * Input the required parameters, such as test duration, dial range(dosage), or expected values.
+  * Select the appropriate power source settings to simulate the test conditions.
+  Note: Ensure that the option for pulsing error is selected if it is needed.  Please refer to the software snapshot below.
+
+![image](https://github.com/user-attachments/assets/99796de4-1e3e-4e39-a1c8-0c1b8a5fbb46)
+
 - For **Basic Error Test**:
-  - Define the error calculation parameters, including the pulse count and test duration.
-  - Choose the measurement mode (e.g., energy or power) based on the test requirements.
+
+   *  Define the error calculation parameters, including the pulse count and test duration.
+   *  Choose the measurement mode (e.g., energy or power) based on the test requirements.
+
+![image](https://github.com/user-attachments/assets/1f909335-3295-4b85-a8b7-9bf146da5f42)
 
 ### **Step 4: Execute the Test**
 - Start the **Dial Test** or **Basic Error Test** from the corresponding section in the **Error Calculation System** page.
 - The toolkit program sends commands to the test bench via the serial port, controlling the power source and monitoring the test progress.
 
+![image](https://github.com/user-attachments/assets/59f278c4-6f7f-4ab4-b794-cdcc4cf8f7ad)
+
 ### **Step 5: Monitor and Log Results**
 - During the test, the program continuously communicates with the test bench to:
-  - Adjust the power source (for Dial Test).
-  - Calculate and display errors (for Basic Error Test).
+  - Display the accumulated impulses, power accumulation, and mean power from the reference standard meter in real-time (for Dial Test).
+  - Press the `Read Err%` button to display errors in the log area. (for Basic Error Test).
 - The results are displayed in real-time and can be logged for further analysis.
 
