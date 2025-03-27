@@ -76,12 +76,3 @@ Please refer to the software snapshot below.
   - Calculate and display errors (for Basic Error Test).
 - The results are displayed in real-time and can be logged for further analysis.
 
-### **Step 6: Capture Serial Port Data**
-- Use the toolkit program or an external serial port monitoring tool to capture the communication data between the PC and the test bench.
-- Save this data for reference in documenting the communication protocol.
-
-### **Step 7: Analyze Results**
-- For **Dial Test**:
-  - Verify the dial readings against the expected values to confirm the test bench's accuracy.
-- For **Basic Error Test**:
-  - Review the calculated errors to ensure they are within acceptable limits.
