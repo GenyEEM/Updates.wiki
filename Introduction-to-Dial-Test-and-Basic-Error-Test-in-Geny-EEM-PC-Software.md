@@ -83,3 +83,65 @@ Please refer to the software snapshot below.
   - Press the `Read Err%` button to display errors in the log area. (for Basic Error Test).
 - The results are displayed in real-time and can be logged for further analysis.
 
+
+Here is the **Implementation of Source Code** section in English, demonstrating how to implement the **Dial Test** and **Basic Error Test** functionalities using Delphi. The sample program serves as a reference for customers.
+
+---
+
+## **4. Implementation of Source Code**
+
+### **Overview**
+The toolkit program, written in Delphi, uses the dynamic library `ctrcomm.dll` to establish serial communication with the test bench and implement the **Dial Test** and **Basic Error Test** functionalities. Below are the main steps and key logic for the implementation.
+
+Note: The `ctrcomm.dll` is an **ActiveX DLL**, which means it needs to be registered on the system before it can be used in your Delphi application. Below is an explanation of how to register and use an ActiveX DLL.
+
+---
+
+### **Dial Test Implementation**
+The Dial Test is a process designed to verify the accuracy of an energy meter by simulating real-world conditions. Below is the detailed program flow for implementing the Dial Test:
+
+#### **Program Logic**
+1. **Load the Dynamic Library ctrcomm.dll**
+   Create an instance of the COM object and call its methods. For example:
+
+```
+...
+geny_api: YCIVCtrClass;
+...
+geny_api := CoYCIVCtrClass.Create;
+...
+
+```
+
+2. **Set Power Parameters and Start Power Output**  
+   - Configure the power source parameters, such as voltage, current, and power factor.  
+   - Once the parameters are set, start the power source to output the required power to the energy meter under test.
+
+3. **Set Dial Test Parameters and Send Commands**  
+   - Define the parameters for the Dial Test, including the dosage (e.g., energy to be consumed) or the duration of the test.  
+   - When the parameters are ready, send the commands and parameters to the error calculator (via the communication interface).
+
+```
+procedure TForm1.SetupDailTest(portId, ImpValue, AccessNbr, Mode: integer);
+var
+  ws : WideString;
+begin
+  ws := geny_api.ErrCounterZouZi(portId, geny_comm_setting, 199, ImpValue, AccessNbr , Mode);
+  if SameText(reply_geny, ws) then
+    RzMemo1.Lines.add(format('Dail test starts->%s', [ws]))
+  else
+    RzMemo1.Lines.add(format('Dail test fail->%s', [ws]));
+end;
+```
+
+4. **Read Data from the Error Calculator**  
+   - Continuously read and display the current cumulative energy from the error calculator during the test.  
+   - This allows real-time monitoring of the energy being measured by the meter.
+
+5. **Stop the Test and Retrieve Pulsing Test Error**  
+   - Once the specified energy dosage or time is reached, stop the test.  
+   - Retrieve the pulsing test error value from the error calculator and display it as the final result.
+
+6. **Verify Results**  
+   Compare the dial values with the expected values and output the test results.
+
