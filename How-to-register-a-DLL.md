@@ -24,7 +24,7 @@ Here are the steps to register the `prjErrCalMgr.dll` file using the `regsvr32` 
   - **Permission issues**: Ensure you are running the Command Prompt as an administrator.
   - **File issues**: Verify that the DLL file is intact and compatible with your system (32-bit vs. 64-bit).
 
-### Batch Script Optimization
+### Batch Script Optimization:
 Automating the registration process can be streamlined through a batch program. Below is an improved version designed to register all DLL and OCX files within the current directory.
 
 Here's the optimized version of your batch script that registers all DLL and OCX files in the current directory:
