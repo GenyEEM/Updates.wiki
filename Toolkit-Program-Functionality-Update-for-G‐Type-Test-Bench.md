@@ -2,6 +2,7 @@
 #### Introduction
 
 This article outlines the latest update to our toolkit program, specifically for the G-Type Test Bench, which has been upgraded to version 1.1.4.40. The current implementation focuses on fine-tuning output settings, including voltage, current, and phase adjustments.
+![image](https://github.com/user-attachments/assets/bb7d67fe-88d3-45af-93ca-c5d5b8bc15ec)
 
 #### Instructions for Signal Source Operation
 
