@@ -6,7 +6,7 @@ This article outlines the latest update to our toolkit program, specifically for
 
 #### Instructions for Signal Source Operation
 
-1. **Data Transmission**: Once the source is stable, read the data from the standard table and send it according to instructions to the A-phase or single-phase signal source. In three-phase scenarios, only send to the A-phase; the A-phase will automatically forward to B and C phases. The signal source will automatically adjust the output values.
+1. **Data Transmission**: Once the source is stable, read the data from the reference standard meter and send it according to instructions to the A-phase or single-phase power source. In three-phase scenarios, only send to the A-phase; the A-phase will automatically forward to B and C phases. The signal source will automatically adjust the output values.
 
 2. **Fine Adjustment**: Since fine-tuning involves slight corrections, it is more suitable to make adjustments at the full scale of the hard file. After correction, the parameters will affect all ranges and different load points. Note that for signal source versions V1.14 and above released last month in India, there is no need to send storage instructions; the signal source will automatically store the data.
 
